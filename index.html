@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Abdulmajid Alali · Computer Engineer &amp; Mechatronics Specialist</title>
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <!-- Bootstrap 5 + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <style>
+    /* ---------- LUXURY BLUE-BLACK GRADIENT THEME ---------- */
+    :root {
+      --bg-deep: #03030f;
+      --bg-rich: #070b1a;
+      --card-bg: rgba(8, 12, 25, 0.65);
+      --border-subtle: rgba(56, 120, 255, 0.2);
+      --border-glow: rgba(56, 120, 255, 0.45);
+      --text-primary: #f0f3fc;
+      --text-secondary: #b8c7ff;
+      --accent-blue: #3b82f6;
+      --accent-glow: 0 0 12px rgba(59,130,246,0.5);
+      --shadow-xl: 0 25px 45px -12px rgba(0,0,0,0.6);
+      --transition-smooth: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: radial-gradient(ellipse at 20% 30%, #0a1230, #020208 80%);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      font-family: 'Inter', 'Space Grotesk', sans-serif;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    /* animated grain / subtle noise overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: repeating-radial-gradient(circle at 20% 30%, rgba(59,130,246,0.02) 0px, rgba(0,0,0,0.05) 2px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* floating orbs (blue/black ambiance) */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.4;
+      z-index: 0;
+      pointer-events: none;
+      animation: floatOrb 18s infinite alternate ease-in-out;
+    }
+    .orb-1 { width: 40vw; height: 40vw; background: radial-gradient(circle, #1e3a8a, #000000); top: -10%; left: -10%; }
+    .orb-2 { width: 35vw; height: 35vw; background: radial-gradient(circle, #2563eb, #020617); bottom: -15%; right: -5%; animation-duration: 22s; }
+    .orb-3 { width: 25vw; height: 25vw; background: radial-gradient(circle, #0f172a, #000000); top: 40%; left: 60%; opacity: 0.3; animation-duration: 25s; }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(5%, 8%) scale(1.08); }
+    }
+
+    /* Typography */
+    h1, h2, h3, h4, .fw-semibold {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .section-title {
+      font-size: 2.4rem;
+      font-weight: 700;
+      background: linear-gradient(130deg, #ffffff, #3b82f6, #93c5fd);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 6s linear infinite;
+      margin-bottom: 0.5rem;
+    }
+    @keyframes shimmer {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    .section-subhead {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      border-left: 3px solid var(--accent-blue);
+      padding-left: 1.2rem;
+    }
+
+    /* Glassmorphic cards with blue-black gradient edges */
+    .card-luxury {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(59,130,246,0.25);
+      border-radius: 1.5rem;
+      transition: var(--transition-smooth);
+      box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.5);
+    }
+    .card-luxury:hover {
+      transform: translateY(-8px);
+      border-color: rgba(59,130,246,0.7);
+      box-shadow: 0 24px 48px -16px rgba(59,130,246,0.3), var(--shadow-xl);
+      background: rgba(10, 18, 40, 0.8);
+    }
+
+    /* Buttons – gradient blue-black outline */
+    .btn-prime {
+      background: linear-gradient(105deg, #0f172a, #1e293b);
+      border: 1px solid rgba(59,130,246,0.5);
+      color: white;
+      border-radius: 1rem;
+      padding: 0.7rem 1.6rem;
+      font-weight: 600;
+      transition: var(--transition-smooth);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-prime::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(59,130,246,0.4), transparent);
+      transition: left 0.6s;
+    }
+    .btn-prime:hover {
+      transform: translateY(-3px);
+      border-color: #3b82f6;
+      box-shadow: 0 8px 20px rgba(59,130,246,0.3);
+    }
+    .btn-prime:hover::after { left: 100%; }
+
+    .btn-outline-lux {
+      background: transparent;
+      border: 1px solid rgba(59,130,246,0.5);
+      color: #e0e7ff;
+      border-radius: 1rem;
+      padding: 0.6rem 1.5rem;
+      font-weight: 500;
+      transition: 0.25s;
+    }
+    .btn-outline-lux:hover {
+      background: rgba(59,130,246,0.12);
+      border-color: #3b82f6;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* Navbar elevated */
+    .navbar-lux {
+      background: rgba(3, 3, 15, 0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(59,130,246,0.25);
+      padding: 0.7rem 0;
+    }
+    .navbar-lux .nav-link {
+      color: #cddcff;
+      font-weight: 500;
+      margin: 0 0.2rem;
+      padding: 0.5rem 1rem;
+      border-radius: 2rem;
+      transition: 0.2s;
+    }
+    .navbar-lux .nav-link:hover {
+      color: white;
+      background: rgba(59,130,246,0.2);
+      text-shadow: 0 0 4px rgba(59,130,246,0.5);
+    }
+    .ama-badge {
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      padding: 0.35rem 1rem;
+      border-radius: 2rem;
+      font-size: 0.85rem;
+      border: 1px solid rgba(59,130,246,0.5);
+      color: #b9d0ff;
+    }
+
+    /* skill pills */
+    .pill-glow {
+      background: rgba(15, 25, 55, 0.7);
+      backdrop-filter: blur(4px);
+      border-radius: 2rem;
+      padding: 0.3rem 1.1rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #cbdffc;
+      border: 0.5px solid rgba(59,130,246,0.4);
+      transition: all 0.2s;
+    }
+    .pill-glow:hover {
+      border-color: #3b82f6;
+      background: rgba(59,130,246,0.15);
+      transform: translateY(-2px);
+    }
+
+    /* Hero specific */
+    .hero-tagline {
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      color: #8ba3ff;
+    }
+    .display-name {
+      font-size: clamp(2.6rem, 6vw, 4rem);
+      font-weight: 700;
+      background: linear-gradient(135deg, #ffffff, #8bb4ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+    .info-item {
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: 1rem;
+      padding: 0.9rem;
+      border: 1px solid rgba(59,130,246,0.25);
+      transition: 0.2s;
+    }
+    .info-item:hover {
+      border-color: #3b82f6;
+    }
+
+    /* Chat bubbles enhanced */
+    .chat-message {
+      background: #0c1126;
+      border-radius: 1.2rem;
+      padding: 0.8rem 1.2rem;
+      border: 1px solid rgba(59,130,246,0.3);
+      max-width: 90%;
+      transition: 0.2s;
+    }
+
+    /* Floating action */
+    .floating-contact {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 1060;
+      background: #0a0f24;
+      backdrop-filter: blur(12px);
+      border-radius: 3rem;
+      padding: 0.7rem 1.5rem;
+      border: 1px solid rgba(59,130,246,0.6);
+      box-shadow: 0 0 18px rgba(59,130,246,0.3);
+      transition: all 0.3s;
+    }
+    .floating-contact:hover {
+      transform: scale(1.04);
+      border-color: #3b82f6;
+      box-shadow: 0 0 26px rgba(59,130,246,0.5);
+    }
+
+    .floating-email {
+      position: fixed;
+      bottom: 5.5rem;
+      right: 2rem;
+      z-index: 1059;
+      background: #0a0f24;
+      backdrop-filter: blur(12px);
+      border-radius: 3rem;
+      padding: 0.65rem 1.35rem;
+      border: 1px solid rgba(59,130,246,0.5);
+      box-shadow: 0 0 18px rgba(59,130,246,0.25);
+      transition: all 0.3s;
+      color: #e0e7ff;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .floating-email:hover {
+      transform: scale(1.04);
+      border-color: #3b82f6;
+      box-shadow: 0 0 26px rgba(59,130,246,0.4);
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    /* Scroll to top */
+    .scroll-top {
+      position: fixed;
+      bottom: 2rem;
+      left: 2rem;
+      background: #0f172ad9;
+      backdrop-filter: blur(10px);
+      width: 44px;
+      height: 44px;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(59,130,246,0.5);
+      color: #a5c1ff;
+      transition: 0.25s;
+      z-index: 1060;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .scroll-top.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+    .scroll-top:hover {
+      background: #1e2a4a;
+      border-color: #3b82f6;
+      transform: translateY(-5px);
+    }
+
+    /* dividers */
+    .divider-glow {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #3b82f6, #3b82f6, transparent);
+      margin: 1.2rem 0;
+    }
+
+    /* fade-up animations enhanced */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s cubic-bezier(0.2, 0.9, 0.3, 1), transform 0.8s ease;
+    }
+    .fade-up.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    section {
+      scroll-margin-top: 90px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* micro-glow on icons */
+    .glow-icon {
+      transition: 0.2s;
+    }
+    .glow-icon:hover {
+      text-shadow: 0 0 6px #3b82f6;
+    }
+
+    /* responsiveness */
+    @media (max-width: 768px) {
+      .section-title { font-size: 1.9rem; }
+    }
+  </style>
+</head>
+<body data-bs-theme="dark">
+  <!-- Animated background orbs -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div id="root"></div>
+
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script type="text/babel">
+    const { useEffect, useState } = React;
+
+    const navItems = [
+      { label: 'Profile', target: '#about' },
+      { label: 'Skills', target: '#skills' },
+      { label: 'Projects', target: '#projects' },
+      { label: 'AI Lab', target: '#ai' },
+      { label: 'GitHub', target: '#github' },
+      { label: 'Connect', target: '#contact' },
+    ];
+
+    const skillGroups = [
+      { category: 'Core Engineering', items: ['C++', 'Java', 'Python', 'JavaScript', 'System Architecture'] },
+      { category: 'Frameworks & Tools', items: ['React.js', 'Laravel', 'Bootstrap', 'Node.js', 'Git/GitHub'] },
+      { category: 'Specialization', items: ['Mechatronics', 'Automotive Systems', 'Digital Marketing', 'Business Strategy', 'Problem Solving'] },
+    ];
+
+    const featuredProjects = [
+      {
+        title: 'Campus AI · Intelligent Education Suite',
+        description: 'AI-powered learning ecosystem with structured knowledge retrieval, real-time assistance, and scalable architecture for modern institutions.',
+        tags: ['AI/ML', 'EdTech', 'System Design'],
+        github: 'https://github.com/abdulmajidalali17-oss',
+        icon: 'bi-cpu'
+      },
+      {
+        title: 'IntelliPress CMS',
+        description: 'Modular content management platform built for performance and clarity. Clean domain logic, headless-ready, and full scalability.',
+        tags: ['CMS', 'PHP/Laravel', 'API-first'],
+        github: 'https://github.com/abdulmajidalali17-oss',
+        icon: 'bi-filetype-php'
+      }
+    ];
+
+    const githubSpotlights = [
+      { name: 'mechatronics-sim', description: 'Real-time kinematics simulation & control logic.', stars: '★ 31' },
+      { name: 'edge-dashboard', description: 'IoT monitoring dashboard for industrial sensors.', stars: '★ 27' },
+      { name: 'growth-toolkit', description: 'Marketing automation & engineering business fusion.', stars: '★ 19' },
+    ];
+
+    const demoConversation = [
+      { role: 'user', text: 'How would you approach an autonomous warehouse navigation system?' },
+      { role: 'assistant', text: 'Fusion of LIDAR, SLAM, edge inference, and fail-safe mechanical interlocks. Scalable ROS2 architecture.' },
+      { role: 'user', text: 'What’s your engineering philosophy?' },
+      { role: 'assistant', text: 'Precision meets pragmatism: every line of code or circuit must serve reliability, maintainability, and real-world impact.' },
+    ];
+
+    const useReveal = () => {
+      useEffect(() => {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add('show');
+          });
+        }, { threshold: 0.1, rootMargin: '0px 0px -20px 0px' });
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+        return () => observer.disconnect();
+      }, []);
+    };
+
+    // Back to top logic
+    const BackToTop = () => {
+      const [visible, setVisible] = useState(false);
+      useEffect(() => {
+        const toggle = () => setVisible(window.scrollY > 400);
+        window.addEventListener('scroll', toggle);
+        return () => window.removeEventListener('scroll', toggle);
+      }, []);
+      const scrollTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+      return (
+        <div className={`scroll-top ${visible ? 'visible' : ''}`} onClick={scrollTop}>
+          <i className="bi bi-arrow-up-short fs-3"></i>
+        </div>
+      );
+    };
+
+    const Navigation = () => (
+      <nav className="navbar navbar-expand-lg navbar-lux fixed-top">
+        <div className="container px-3 px-lg-4">
+          <a className="navbar-brand d-flex align-items-center gap-2" href="#hero">
+            <span className="ama-badge">AMA</span>
+            <span className="fw-semibold" style={{ fontSize: '1.1rem', color: '#eef4ff' }}>Abdulmajid Alali</span>
+          </a>
+          <button className="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <i className="bi bi-grid-3x3-gap-fill text-white"></i>
+          </button>
+          <div className="collapse navbar-collapse" id="mainNav">
+            <ul className="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center gap-1">
+              {navItems.map(item => (
+                <li className="nav-item" key={item.label}><a className="nav-link" href={item.target}>{item.label}</a></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </nav>
+    );
+
+    const Hero = () => (
+      <section id="hero" className="pt-5 mt-5" style={{ paddingTop: '7rem' }}>
+        <div className="container">
+          <div className="row g-5 align-items-center">
+            <div className="col-lg-6 fade-up">
+              <div className="hero-tagline mb-3"><i className="bi bi-stars me-1"></i> COMPUTER ENGINEER · MECHATRONICS</div>
+              <h1 className="display-name mb-3">Abdulmajid Alali</h1>
+              <p className="lead text-secondary mb-4" style={{ fontSize: '1.25rem', color: '#b8c9ff' }}>
+                Engineering precision, intelligent systems, and business impact.
+              </p>
+              <div className="d-flex flex-wrap gap-3 mb-4">
+                <span className="pill-glow"><i className="bi bi-code-slash me-1"></i> C++/Java/Python</span>
+                <span className="pill-glow"><i className="bi bi-gear me-1"></i> Mechatronics</span>
+                <span className="pill-glow"><i className="bi bi-bar-chart-steps me-1"></i> Sales &amp; Strategy</span>
+              </div>
+              <div className="d-flex flex-wrap gap-3">
+                <a className="btn-prime" href="#projects"><i className="bi bi-folder2-open me-1"></i> Explore Work</a>
+                <a className="btn-outline-lux" href="mailto:abdulmajid.alali17@gmail.com?subject=Project%20with%20AMA&body=Hi%20Abdulmajid%2C%20I%20would%20like%20to%20discuss..."><i className="bi bi-envelope-paper me-1"></i> Send Email</a>
+                <a className="btn-outline-lux" href="#ai"><i className="bi bi-robot me-1"></i> AI Demo</a>
+              </div>
+            </div>
+            <div className="col-lg-6 fade-up">
+              <div className="card-luxury p-4">
+                <div className="d-flex justify-content-between align-items-center">
+                  <span className="text-uppercase small text-secondary">Identity snapshot</span>
+                  <span className="ama-badge">AMA</span>
+                </div>
+                <div className="divider-glow"></div>
+                <div className="info-grid">
+                  <div className="info-item"><div className="small text-secondary">Primary</div><div className="fw-semibold">Computer Engineering</div></div>
+                  <div className="info-item"><div className="small text-secondary">Secondary</div><div className="fw-semibold">Mechatronics · Automotive</div></div>
+                  <div className="info-item"><div className="small text-secondary">Location</div><div className="fw-semibold">Beirut, Lebanon</div></div>
+                  <div className="info-item"><div className="small text-secondary">Student ID</div><div className="fw-semibold">202021092</div></div>
+                </div>
+                <div className="mt-3 pt-2 d-flex justify-content-between">
+                  <span><i className="bi bi-mortarboard me-1 text-primary"></i> AUL University</span>
+                  <span><i className="bi bi-award me-1 text-primary"></i> Mini Business · Ain Shams</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+
+    const About = () => (
+      <section id="about" className="py-5">
+        <div className="container">
+          <div className="row g-5 align-items-center">
+            <div className="col-lg-7 fade-up">
+              <h2 className="section-title">Precision-driven engineer &amp; systems thinker</h2>
+              <div className="section-subhead mt-2 mb-4">Where software, hardware, and strategy converge.</div>
+              <p className="text-secondary" style={{ fontSize: '1.05rem' }}>
+                Abdulmajid Alali blends deep technical foundations in computer engineering with hands-on mechatronics expertise. 
+                His work ranges from robust backend systems to automotive control logic, always guided by business intelligence 
+                and digital marketing insights. He builds solutions that don't just function — they deliver measurable impact.
+              </p>
+              <div className="d-flex flex-wrap gap-2 mt-3">
+                <span className="pill-glow"><i className="bi bi-trophy"></i> Automotive Diploma</span>
+                <span className="pill-glow"><i className="bi bi-graph-up"></i> Business Certified</span>
+                <span className="pill-glow"><i className="bi bi-megaphone"></i> Digital Marketing</span>
+              </div>
+            </div>
+            <div className="col-lg-5 fade-up">
+              <div className="card-luxury p-4">
+                <div className="d-flex align-items-center gap-3 mb-3">
+                  <i className="bi bi-quote fs-1 text-primary" style={{ color: '#3b82f6' }}></i>
+                  <span className="fw-semibold">Engineering ethos</span>
+                </div>
+                <p className="fst-italic text-secondary mb-0">“I don’t just build systems — I engineer power, intelligence, and impact that outlast trends.”</p>
+                <div className="divider-glow my-3"></div>
+                <div className="d-flex justify-content-between">
+                  <div><span className="small text-secondary">Expertise</span><br/>Full-stack + Embedded</div>
+                  <div><span className="small text-secondary">Mission</span><br/>Innovation with integrity</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+
+    const Skills = () => (
+      <section id="skills" className="py-5">
+        <div className="container">
+          <div className="text-center mb-5 fade-up">
+            <h2 className="section-title">Technical &amp; Strategic Arsenal</h2>
+            <p className="text-secondary mt-2">Languages · Frameworks · Multidisciplinary strengths</p>
+          </div>
+          <div className="row g-4">
+            {skillGroups.map((group, idx) => (
+              <div className="col-md-4 fade-up" key={group.category}>
+                <div className="card-luxury h-100 p-4">
+                  <h5 className="fw-semibold mb-3"><i className="bi bi-braces me-2"></i>{group.category}</h5>
+                  <div className="d-flex flex-wrap gap-2">
+                    {group.items.map(skill => <span className="pill-glow" key={skill}>{skill}</span>)}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+
+    const Projects = () => (
+      <section id="projects" className="py-5">
+        <div className="container">
+          <div className="row mb-4 fade-up">
+            <div className="col">
+              <h2 className="section-title">Signature engineering work</h2>
+              <p className="text-secondary">Real systems, clean architecture, intelligent design.</p>
+            </div>
+          </div>
+          <div className="row g-4">
+            {featuredProjects.map((proj, idx) => (
+              <div className="col-md-6 fade-up" key={proj.title}>
+                <div className="card-luxury h-100 p-4 d-flex flex-column">
+                  <div className="d-flex justify-content-between align-items-start mb-2">
+                    <h4 className="fs-4 fw-semibold">{proj.title}</h4>
+                    <i className={`${proj.icon} fs-3 glow-icon`} style={{ color: '#6c9eff' }}></i>
+                  </div>
+                  <p className="text-secondary mt-2 flex-grow-1">{proj.description}</p>
+                  <div className="d-flex flex-wrap gap-2 my-3">
+                    {proj.tags.map(t => <span className="pill-glow" key={t}>{t}</span>)}
+                  </div>
+                  <a href={proj.github} target="_blank" className="btn-outline-lux align-self-start mt-2"><i className="bi bi-github me-1"></i> View repository</a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+
+    const AIAssistant = () => (
+      <section id="ai" className="py-5">
+        <div className="container">
+          <div className="row align-items-center g-5">
+            <div className="col-lg-5 fade-up">
+              <h2 className="section-title">AMA Intelligence Lab</h2>
+              <p className="text-secondary mt-2">Interactive AI reasoning — from architecture to real-time adaptation.</p>
+              <div className="d-flex flex-wrap gap-2 mt-3">
+                <span className="pill-glow">Adaptive logic</span>
+                <span className="pill-glow">Predictive modeling</span>
+                <span className="pill-glow">System orchestration</span>
+              </div>
+              <div className="mt-4">
+                <a className="btn-prime" href="#contact"><i className="bi bi-chat-right-quote me-1"></i> Try full assistant</a>
+              </div>
+            </div>
+            <div className="col-lg-7 fade-up">
+              <div className="card-luxury p-4">
+                <div className="d-flex justify-content-between mb-2">
+                  <span className="small text-secondary">AI dialogue sample</span>
+                  <i className="bi bi-cpu text-primary glow-icon"></i>
+                </div>
+                <div className="divider-glow"></div>
+                <div className="d-flex flex-column gap-3 mt-3">
+                  {demoConversation.map((msg, idx) => (
+                    <div key={idx} className={`d-flex ${msg.role === 'user' ? 'justify-content-start' : 'justify-content-end'}`}>
+                      <div className="chat-message" style={{ background: msg.role === 'user' ? '#0b1022' : '#11172f' }}>
+                        <div className="small text-secondary mb-1">{msg.role === 'user' ? 'You' : 'AMA Assistant'}</div>
+                        <div className="fw-light">{msg.text}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+
+    const GitHubSection = () => (
+      <section id="github" className="py-5">
+        <div className="container">
+          <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4 fade-up">
+            <div>
+              <h2 className="section-title">GitHub footprint</h2>
+              <p className="text-secondary">Open-source repositories · Engineering first principles</p>
+            </div>
+            <a className="btn-outline-lux" href="https://github.com/abdulmajidalali17-oss" target="_blank"><i className="bi bi-box-arrow-up-right me-1"></i> github.com/abdulmajidalali17-oss</a>
+          </div>
+          <div className="row g-4">
+            {githubSpotlights.map(repo => (
+              <div className="col-md-4 fade-up" key={repo.name}>
+                <div className="card-luxury p-4 h-100">
+                  <div className="d-flex justify-content-between">
+                    <h6 className="fw-semibold"><i className="bi bi-git me-1"></i> {repo.name}</h6>
+                    <span className="small text-secondary">{repo.stars}</span>
+                  </div>
+                  <p className="text-secondary mt-2 small">{repo.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+
+    const Contact = () => (
+      <section id="contact" className="py-5">
+        <div className="container">
+          <div className="row g-5">
+            <div className="col-lg-6 fade-up">
+              <h2 className="section-title">Direct connect</h2>
+              <p className="text-secondary mb-4">Let's collaborate on ambitious systems, AI-driven products, or mechatronics innovation.</p>
+              <div className="d-grid gap-3">
+                <div className="card-luxury p-3 d-flex justify-content-between align-items-center flex-wrap">
+                  <div><i className="bi bi-envelope-fill me-2 text-primary"></i> abdulmajid.alali17@gmail.com</div>
+                  <a className="btn-outline-lux btn-sm" href="mailto:abdulmajid.alali17@gmail.com?subject=Project%20with%20AMA&body=Hi%20Abdulmajid%2C%20I%20would%20like%20to%20discuss...">Email</a>
+                </div>
+                <div className="card-luxury p-3 d-flex justify-content-between align-items-center flex-wrap">
+                  <div><i className="bi bi-whatsapp me-2 text-primary"></i> +961 71 573 552</div>
+                  <a className="btn-outline-lux btn-sm" href="https://wa.me/96171573552?text=Hello%20Abdulmajid" target="_blank">WhatsApp</a>
+                </div>
+                <div className="card-luxury p-3 d-flex justify-content-between align-items-center flex-wrap">
+                  <div><i className="bi bi-geo-alt-fill me-2 text-primary"></i> Beirut, Lebanon · Damascus roots</div>
+                  <span className="pill-glow">AUL Alumni</span>
+                </div>
+              </div>
+            </div>
+            <div className="col-lg-6 fade-up">
+              <div className="card-luxury p-4 h-100">
+                <div className="d-flex gap-3 mb-3">
+                  <i className="bi bi-chat-dots-fill fs-2 text-primary glow-icon"></i>
+                  <div>
+                    <h5 className="fw-semibold">Let's engineer the future</h5>
+                    <p className="text-secondary small">System architecture, software-hardware fusion, strategic growth — one conversation away.</p>
+                  </div>
+                </div>
+                <div className="divider-glow"></div>
+                <div className="d-flex flex-wrap gap-3 mt-3">
+                  <a className="btn-prime" href="mailto:abdulmajid.alali17@gmail.com?subject=Project%20with%20AMA&body=Hi%20Abdulmajid%2C%20I%20would%20like%20to%20discuss..."><i className="bi bi-send me-1"></i> Send email</a>
+                  <a className="btn-outline-lux" href="https://wa.me/96171573552?text=Hello%20Abdulmajid" target="_blank"><i className="bi bi-telegram me-1"></i> Quick chat</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+
+    const Footer = () => (
+      <footer className="pt-5 pb-4 mt-4" style={{ borderTop: '1px solid rgba(59,130,246,0.2)' }}>
+        <div className="container text-center">
+          <div className="d-flex flex-wrap justify-content-center gap-4 mb-3">
+            <span className="ama-badge">AMA</span>
+            <span className="text-secondary">© 2025 Abdulmajid Alali</span>
+          </div>
+          <p className="text-secondary small">Computer Engineer · Mechatronics Specialist · Strategic Technologist</p>
+          <p className="text-secondary small mt-2">“Precision meets impact — systems that think ahead.”</p>
+        </div>
+      </footer>
+    );
+
+    const FloatingButton = () => (
+      <a className="floating-contact d-flex align-items-center gap-2" href="https://wa.me/96171573552?text=Hello%20Abdulmajid" target="_blank">
+        <i className="bi bi-whatsapp fs-5"></i>
+        <span className="d-none d-sm-inline">Let's talk</span>
+      </a>
+    );
+
+    const FloatingEmail = () => (
+      <a className="floating-email" href="mailto:abdulmajid.alali17@gmail.com?subject=Project%20with%20AMA&body=Hi%20Abdulmajid%2C%20I%20would%20like%20to%20discuss...">
+        <i className="bi bi-send"></i>
+        <span className="d-none d-sm-inline">Send email</span>
+      </a>
+    );
+
+    const App = () => {
+      useReveal();
+      useEffect(() => {
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+          anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if (targetId === "#") return;
+            const target = document.querySelector(targetId);
+            if (target) {
+              e.preventDefault();
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          });
+        });
+      }, []);
+      return (
+        <>
+          <Navigation />
+          <Hero />
+          <About />
+          <Skills />
+          <Projects />
+          <AIAssistant />
+          <GitHubSection />
+          <Contact />
+          <Footer />
+          <FloatingButton />
+          <FloatingEmail />
+          <BackToTop />
+        </>
+      );
+    };
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>
